@@ -84,7 +84,7 @@ class SwerveModuleIOTalon(
                     SensorToMechanismRatio =
                         ModuleConstants.DRIVE_RATIO
                 }
-                TalonFXConfiguration().Audio.AllowMusicDurDisable
+                Audio.AllowMusicDurDisable = true
             }
 
         val turnMotorConfig =
@@ -129,7 +129,7 @@ class SwerveModuleIOTalon(
                     Inverted =
                         InvertedValue.Clockwise_Positive
                 }
-                TalonFXConfiguration().Audio.AllowMusicDurDisable
+                Audio.AllowMusicDurDisable = true
             }
 
         driveMotor.getConfigurator().apply(driveMotorConfig)
