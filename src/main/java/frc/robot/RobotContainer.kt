@@ -214,14 +214,16 @@ object RobotContainer {
             )
 
         buttonBoard.button(6).multiPress(2, 1.0).toggleOnTrue(
-            InstantCommand({
-                xBoxController.setRumble(GenericHID.RumbleType.kBothRumble, 1.0)
-            }),
+            playMusic("/home/lvuser/deploy/music/cutie_mew_mew_magic.chrp")
+            // InstantCommand({
+            //     xBoxController.setRumble(GenericHID.RumbleType.kBothRumble, 1.0)
+            // }),
         )
         buttonBoard.button(6).multiPress(2, 1.0).toggleOnFalse(
-            InstantCommand({
-                xBoxController.setRumble(GenericHID.RumbleType.kBothRumble, 0.0)
-            }),
+            orchestra.pause()
+            // InstantCommand({
+            //     xBoxController.setRumble(GenericHID.RumbleType.kBothRumble, 0.0)
+            // }),
         )
 
         buttonBoard
