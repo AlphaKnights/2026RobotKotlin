@@ -12,9 +12,6 @@ import edu.wpi.first.wpilibj.TimedRobot
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard
 import edu.wpi.first.wpilibj.util.WPILibVersion
 import edu.wpi.first.wpilibj2.command.CommandScheduler
-import frc.robot.subsystems.aiming.AimingCalc
-import frc.robot.subsystems.DriveSubsystem
-import frc.robot.subsystems.LimelightSubsystem
 
 /**
  * The functions in this object (which basically functions as a singleton class) are called automatically
@@ -66,42 +63,7 @@ object Robot : TimedRobot() {
         // commands, running already-scheduled commands, removing finished or interrupted commands,
         // and running subsystem periodic() methods.  This must be called from the robot's periodic
         // block in order for anything in the Command-based framework to work.
-        CommandScheduler.getInstance().run()
-
-        SmartDashboard.putNumber(
-            "Match Time",
-            DriverStation.getMatchTime(),
-        )
-        SmartDashboard.putNumber(
-            "CAN Utilization",
-            RobotController.getCANStatus().percentBusUtilization *
-                100,
-        )
-        SmartDashboard.putBoolean(
-            "Tag Detected",
-            LimelightSubsystem.tagPose != null,
-        )
-        SmartDashboard.putBoolean(
-            "Aligned to Tag",
-            LimelightSubsystem.isAligned(),
-        )
-        SmartDashboard.putNumber(
-            "limelight x",
-            LimelightSubsystem.tagPose?.x ?: -1.0,
-        )
-        SmartDashboard.putNumber(
-            "limelight z",
-            LimelightSubsystem.tagPose?.z ?: -1.0,
-        )
-        SmartDashboard.putNumber(
-            "limelight yaw",
-            LimelightSubsystem.tagPose?.rotation?.y ?: -1.0,
-        )
-        SmartDashboard.putNumber(
-            "Shooting Distance",
-            AimingCalc.canShoot(DriveSubsystem.getPose())
-        )
-    }
+         }
 
     /** This autonomous runs the autonomous command selected by your [RobotContainer] class.  */
     override fun autonomousInit() {
